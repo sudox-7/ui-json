@@ -1,0 +1,17 @@
+[
+  {"make": "Toyota", "model": "Camry", "price": 25000, "site": "AutoTrader", "year": 2020, "mileage": 30000},
+  {"make": "Honda", "model": "Civic", "price": 22000, "site": "Cars.com", "year": 2021, "mileage": 25000},
+  {"make": "Toyota", "model": "Corolla", "price": 20000, "site": "eBay", "year": 2019, "mileage": 40000},
+  {"make": "Ford", "model": "F-150", "price": 35000, "site": "AutoTrader", "year": 2022, "mileage": 20000},
+  {"make": "Honda", "model": "Accord", "price": 28000, "site": "Craigslist", "year": 2021, "mileage": 32000},
+  {"make": "Chevrolet", "model": "Silverado", "price": 38000, "site": "Cars.com", "year": 2020, "mileage": 45000},
+  {"make": "Toyota", "model": "RAV4", "price": 32000, "site": "eBay", "year": 2022, "mileage": 15000},
+  {"make": "Nissan", "model": "Altima", "price": 21000, "site": "AutoTrader", "year": 2020, "mileage": 35000},
+  {"make": "Ford", "model": "Mustang", "price": 40000, "site": "Craigslist", "year": 2023, "mileage": 5000},
+  {"make": "Hyundai", "model": "Tucson", "price": 26000, "site": "Cars.com", "year": 2021, "mileage": 28000},
+  {"make": "Toyota", "model": "Camry", "price": 24000, "site": "AutoTrader", "year": 2019, "mileage": 50000},
+  {"make": "Honda", "model": "CR-V", "price": 31000, "site": "eBay", "year": 2022, "mileage": 18000},
+  {"make": "Ford", "model": "Explorer", "price": 42000, "site": "Craigslist", "year": 2021, "mileage": 29000},
+  {"make": "Nissan", "model": "Rogue", "price": 29000, "site": "Cars.com", "year": 2020, "mileage": 37000},
+  {"make": "Chevrolet", "model": "Equinox", "price": 27000, "site": "AutoTrader", "year": 2022, "mileage": 22000}
+]

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Graphs - Car Analyzer{% endblock %}
+{% block extra_css %}<style>
+    .chart-card .card-body { padding: 1rem; }
+    .chart-card { border-radius: 16px; overflow: hidden; }
+    .chart-card .card-header { border-bottom: none; }
+    .chart-container { position: relative; }
+    .download-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 100;
+        background: rgba(255,255,255,0.9);
+        border: none;
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #333;
+        transition: all 0.3s;
+    }
+    .download-btn:hover {
+        background: #fff;
+        transform: scale(1.05);
+    }
+</style>{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0 chart-card">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h5 class="mb-0">Average Price by Car Brand</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="chart-container">
+                    <button class="download-btn" onclick="downloadChart('avg-price-brand', 'avg-price-by-brand')"><i class="bi bi-download"></i> PNG</button>
+                    <div id="avg-price-brand" style="width:100%;height:450px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0 chart-card">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <h5 class="mb-0">Price Distribution</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="chart-container">
+                    <button class="download-btn" onclick="downloadChart('price-dist', 'price-distribution')"><i class="bi bi-download"></i> PNG</button>
+                    <div id="price-dist" style="width:100%;height:450px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0 chart-card">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h5 class="mb-0">Car Brands Distribution</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="chart-container">
+                    <button class="download-btn" onclick="downloadChart('brands-pie', 'car-brands-distribution')"><i class="bi bi-download"></i> PNG</button>
+                    <div id="brands-pie" style="width:100%;height:450px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0 chart-card">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <h5 class="mb-0">Top Sellers</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="chart-container">
+                    <button class="download-btn" onclick="downloadChart('top-sellers', 'top-sellers')"><i class="bi bi-download"></i> PNG</button>
+                    <div id="top-sellers" style="width:100%;height:450px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function downloadChart(divId, filename) {
+    const graphDiv = document.getElementById(divId);
+    Plotly.downloadImage(graphDiv, {format: 'png', width: 1200, height: 800, filename: filename});
+}
+
+// Clean modern color palette
+const barColors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe', '#11998e', '#38ef7d', '#fa709a', '#fee140', '#a8edea', '#fed6e3'];
+
+const avgByBrand = {{ avg_by_brand|tojson|safe }};
+if (Object.keys(avgByBrand).length > 0) {
+    const brands = Object.keys(avgByBrand);
+    const avgs = brands.map(b => avgByBrand[b]);
+    const colors = brands.map((_, i) => barColors[i % barColors.length]);
+    Plotly.newPlot("avg-price-brand", [{
+        x: brands, 
+        y: avgs, 
+        type: "bar", 
+        marker: {
+            color: colors,
+            line: {color: 'rgba(255,255,255,0.5)', width: 2}
+        },
+        hovertemplate: '<b>%{x}</b><br>Avg: %{y:,.0f} DH<extra></extra>'
+    }], {
+        xaxis: {title: "Car Brand", tickangle: -45, tickfont: {size: 11}},
+        yaxis: {title: "Average Price (DH)", tickfont: {size: 11}},
+        font: {family: 'Segoe UI, sans-serif', size: 12},
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: {t: 40, r: 40, l: 70, b: 80},
+        showlegend: false
+    }, {responsive: true, displayModeBar: false});
+} else {
+    document.getElementById("avg-price-brand").innerHTML = '<div class="p-4 text-center text-muted">No car brand data</div>';
+}
+
+const prices = {{ prices|tojson|safe }};
+if (prices.length > 0) {
+    Plotly.newPlot("price-dist", [{
+        x: prices, 
+        type: "histogram", 
+        xbins: {size: 20000}, 
+        marker: {
+            color: '#38ef7d',
+            line: {color: '#11998e', width: 1}
+        },
+        hovertemplate: 'Price: %{x:,.0f} DH<br>Count: %{y}<extra></extra>'
+    }], {
+        xaxis: {title: "Price (DH)", tickfont: {size: 11}},
+        yaxis: {title: "Count", tickfont: {size: 11}},
+        font: {family: 'Segoe UI, sans-serif', size: 12},
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: {t: 40, r: 40, l: 70, b: 50},
+        showlegend: false
+    }, {responsive: true, displayModeBar: false});
+} else {
+    document.getElementById("price-dist").innerHTML = '<div class="p-4 text-center text-muted">No price data</div>';
+}
+
+const brandsCount = {{ brands_count|tojson|safe }};
+if (Object.keys(brandsCount).length > 0) {
+    const pieColors = Object.keys(brandsCount).map((_, i) => barColors[i % barColors.length]);
+    Plotly.newPlot("brands-pie", [{
+        labels: Object.keys(brandsCount), 
+        values: Object.values(brandsCount), 
+        type: "pie",
+        marker: {colors: pieColors},
+        textinfo: 'label+percent',
+        textposition: 'outside',
+        textfont: {size: 12, color: '#333'},
+        hovertemplate: '<b>%{label}</b><br>Count: %{value}<br>%{percent}<extra></extra>',
+        hole: 0.4,
+        pull: 0.05
+    }], {
+        font: {family: 'Segoe UI, sans-serif', size: 12},
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        margin: {t: 40, r: 40, l: 40, b: 60},
+        showlegend: true,
+        legend: {orientation: 'v', x: 1.05, y: 0.5}
+    }, {responsive: true, displayModeBar: false});
+} else {
+    document.getElementById("brands-pie").innerHTML = '<div class="p-4 text-center text-muted">No car brand data</div>';
+}
+
+const topSellers = {{ top_sellers|tojson|safe }};
+if (Object.keys(topSellers).length > 0) {
+    const sellerColors = Object.keys(topSellers).map((_, i) => barColors[i % barColors.length]);
+    Plotly.newPlot("top-sellers", [{
+        x: Object.keys(topSellers), 
+        y: Object.values(topSellers), 
+        type: "bar",
+        marker: {
+            color: sellerColors,
+            line: {color: 'rgba(255,255,255,0.5)', width: 2}
+        },
+        hovertemplate: '<b>%{x}</b><br>Listings: %{y}<extra></extra>'
+    }], {
+        xaxis: {title: "Seller", tickangle: -45, tickfont: {size: 11}},
+        yaxis: {title: "Number of Listings", tickfont: {size: 11}},
+        font: {family: 'Segoe UI, sans-serif', size: 12},
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: {t: 40, r: 40, l: 70, b: 80},
+        showlegend: false
+    }, {responsive: true, displayModeBar: false});
+} else {
+    document.getElementById("top-sellers").innerHTML = '<div class="p-4 text-center text-muted">No sellers data</div>';
+}
+</script>
+{% endblock %}

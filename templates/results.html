@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Cards - Car Analyzer{% endblock %}
+{% block content %}
+{% if data %}
+<div class="row g-4">
+    {% for car in data %}
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card h-100 shadow-lg border-0 overflow-hidden" style="min-height: 450px;">
+            {% if car.image_url %}
+            <div class="card-img-top position-relative" style="height: 180px; overflow: hidden; background: #f8f9fa;">
+                <img src="{{ car.image_url }}" alt="{{ car.title or 'Car image' }}" class="w-100 h-100" style="object-fit: cover;" onerror="this.style.display='none'">
+            </div>
+            {% endif %}
+            <div class="card-body p-4 d-flex flex-column">
+                <h5 class="card-title mb-3">{{ car.title or "N/A" }}</h5>
+                <div class="price mb-3 fs-1 fw-bold text-primary">{{ "%.0f"|format(car.price|float|default(0)) }} DH</div>
+                <ul class="list-unstyled mb-auto small flex-grow-1">
+                    <li class="mb-2"><i class="bi bi-shop me-2 text-muted"></i><span class="badge bg-secondary fs-6">{{ car.site or "N/A" }}</span></li>
+                    <li class="mb-2"><i class="bi bi-geo-alt me-2 text-muted"></i>{{ car.location or "N/A" }}</li>
+                    <li class="mb-2"><i class="bi bi-person me-2 text-muted"></i>{{ car.seller or "N/A" }}</li>
+                    {% if car.year %}<li class="mb-2"><i class="bi bi-calendar3 me-2 text-muted"></i>Year: {{ car.year }}</li>{% endif %}
+                    {% if car.gearbox %}<li class="mb-2"><i class="bi bi-gear me-2 text-muted"></i>{{ car.gearbox }}</li>{% endif %}
+                    {% if car.fuel %}<li class="mb-2"><i class="bi bi-fuel-pump me-2 text-muted"></i>{{ car.fuel }}</li>{% endif %}
+                    {% if car.time_ago %}<li class="mb-1 text-muted"><i class="bi bi-clock me-2"></i>{{ car.time_ago }}</li>{% endif %}
+                </ul>
+                <a href="{{ car.url or "#" }}" target="_blank" class="btn btn-primary mt-auto">View on Site</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="mt-4 text-center">
+    <p class="text-muted">{{ data|length }} avito.ma listings loaded.</p>
+</div>
+{% else %}
+<div class="alert alert-warning text-center py-5">
+    <h4>No data</h4>
+    <a href="/" class="btn btn-primary btn-lg">Upload</a>
+</div>
+{% endif %}
+{% endblock %}

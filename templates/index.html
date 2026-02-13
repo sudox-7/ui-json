@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Upload - Car Analyzer{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-5">
+                <h2 class="card-title text-center mb-4 text-primary">Upload Car Data</h2>
+                <p class="text-center text-muted mb-4">Upload JSON, CSV, TXT, or XLSX file once. Data persists until cleared.</p>
+                <p class="text-center"><strong>Try sample:</strong> <a href="sample_cars.json" download>Download sample_cars.json</a></p>
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <input type="file" class="form-control form-control-lg" name="file" accept=".json,.csv,.txt,.xlsx" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Upload & Go to Overview</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-5 text-center">
+    <div class="col">
+        <p class="text-muted">Switch between Overview, Cards, Graphs using the navbar after upload.</p>
+    </div>
+</div>
+{% endblock %}
